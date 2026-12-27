@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none'">
+<title>Cloud Hoppers • Orbit</title>
+<style>/*style.css*/</style>
+</head>
+<body>
+<main>
+<header>
+<h1><svg viewBox="0 0 72 68" aria-hidden="true">
+<path d="M28 15Q30 5 37 4Q44 4 47 19L62 22Q73 25 64 35L54 44L56 57Q55 69 43 61L34 56L20 62Q10 65 14 52L16 42L6 31Q-1 21 13 21L25 20Z" fill="#ffba36" stroke="#172e61" stroke-width="5"/>
+<path d="M29 16Q36 -6 44 22L61 25Q67 27 60 33L49 40L52 55L34 49L17 56L20 39L8 25L26 23Z" fill="#ffed63"/>
+<path d="M31 27v6m12-6v6m-11 6q5 5 10 0" stroke="#172e61" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M12 40Q-1 37 2 49L20 48M9 53l8-1" fill="white" stroke="white" stroke-width="4"/></svg><span>CLOUD<br><b>HOPPERS</b><sup>ORBIT</sup></span></h1>
+<nav id="modes" aria-label="Players">
+<button id="solo">Solo vs AI</button><button id="duel">2P Duel</button><button id="coop"></button><button id="team"></button><button id="pairs"></button>
+</nav>
+<div class="tools">
+<button id="lang">한</button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></svg><span>Full screen</span></button>
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button>
+<button id="reset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 2 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+</header>
+<div id="hud"><div class="meter" id="meter1"><span>1P · F</span><b></b><i class="stock"></i><small></small></div>
+<div class="board sky"><i>◆</i><span id="home"></span><b id="s0">0</b></div>
+<div id="timer"><b id="time">55</b><i>s</i></div>
+<div class="board berry"><b id="s1">0</b><span id="away"></span><i>●</i></div><div class="meter" id="meter2"><span>2P · L</span><b></b><i class="stock"></i><small></small></div>
+</div>
+<div id="field">
+<canvas id="arena" width="1100" height="550" tabindex="0"></canvas>
+<div id="intro"><strong id="goal"></strong><small id="start"></small></div>
+<div id="seats" hidden aria-live="polite" aria-atomic="true">
+ <span id="join1"></span><span id="join2"></span>
+</div>
+<div id="overlay" hidden><article>
+<h2 id="result"></h2><div id="final"></div><div id="recap"></div>
+<button id="again"></button>
+<div class="handoff"><button id="back"></button><button id="nextPair">Next pair</button></div>
+</article></div>
+</div>
+<footer>
+<div id="keys"></div>
+<p id="tip"></p>
+<div class="options"><div class="targets" role="group" aria-label="Goal"><button id="choose" aria-pressed="true">◎ Orbit</button><button id="sides" aria-pressed="false">Side goals</button></div><button id="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 18h18"/><circle fill="#193562" cx="8" cy="6" r="3"/><circle fill="#193562" cx="16" cy="18" r="3"/></svg><span id="setupText"></span></button></div>
+</footer>
+<div id="turn"></div>
+<div id="touch"><div class="pad" id="pad1"><strong>1P</strong><button class="power" id="power1" aria-label="Wall"><span class="chargeRow"><b></b><svg viewBox="0 0 34 36"><path fill="#fff" d="M17 1 32 7V17Q30 29 17 35 4 29 2 17V7Z"/><path fill="#5342a0" d="M17 5 28 10V17Q26 26 17 31 6 26 6 17V10Z"/><path fill="#ffe379" d="M19 8 10 19h6l-2 8 10-12h-7Z"/></svg><i class="stock"></i></span><small></small></button>
+ <div role="group" class="stick" id="stick1" aria-label="1P"><i></i><span class="knob"></span></div>
+ <button id="jump1" class="jump"><span><svg viewBox="0 0 32 22"><path d="M2 16 16 3l14 13-5 5-9-9-9 9z"/></svg><b>JUMP</b></span></button>
+</div><div class="pad" id="pad2"><strong>2P</strong><button class="power" id="power2" aria-label="Wall"><span class="chargeRow"><b></b><svg viewBox="0 0 34 36"><path fill="#fff" d="M17 1 32 7V17Q30 29 17 35 4 29 2 17V7Z"/><path fill="#5342a0" d="M17 5 28 10V17Q26 26 17 31 6 26 6 17V10Z"/><path fill="#ffe379" d="M19 8 10 19h6l-2 8 10-12h-7Z"/></svg><i class="stock"></i></span><small></small></button>
+ <div role="group" class="stick" id="stick2" aria-label="2P"><i></i><span class="knob"></span></div>
+ <button id="jump2" class="jump"><span><svg viewBox="0 0 32 22"><path d="M2 16 16 3l14 13-5 5-9-9-9 9z"/></svg><b>JUMP</b></span></button>
+</div></div>
+<div id="notice" role="status" hidden></div>
+</main>
+<dialog id="config" aria-labelledby="cfgTitle">
+<div class="cap"><h2 id="cfgTitle"></h2><button id="close" aria-label="Close">×</button></div>
+<div class="pair"><span id="difficulty"></span><div id="levels"><button id="easy"></button><button id="normal"></button><button id="hard"></button></div></div>
+<div id="features"><button id="special"><i>◈</i><span></span><b></b></button>
+<button id="map"><i>❄</i><span></span><b></b></button>
+<button id="items"><i>ϟ</i><span></span><b></b></button>
+<button id="shared"><i>⇈</i><span></span><b></b></button>
+<button id="starPad"><i>★</i><span></span><b></b></button>
+</div>
+<p id="itemHelp"></p>
+<div class="bar"><button id="classic">No ice</button><button id="modern">Default</button><button id="done"></button></div>
+</dialog>
+<script>
+/*frost.js*/
+/*orbit.js*/
+/*engine.js*/
+/*art.js*/
+/*booth.js*/
+/*app.js*/
+</script>
+</body></html>
